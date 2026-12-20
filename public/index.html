@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ashyq — прозрачный сбор на Zcash</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23f4b728'/><text x='16' y='22' font-size='17' text-anchor='middle' font-family='Arial' font-weight='700' fill='%231b1b1f'>A</text></svg>">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="demo-banner" class="banner" hidden>ДЕМО-режим: данные симулированы, сеть не используется. Для настоящего testnet запусти <code>npm start</code>.</div>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <div class="brand"><span class="logo">A</span><span>Ashyq</span><span class="brand-sub">ашық — «открытый»</span></div>
+      <div class="net"><span class="dot" id="net-dot"></span><span id="net-text">подключение…</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow" id="c-sub"></p>
+        <h1 id="c-title">Загрузка…</h1>
+        <p class="story" id="c-story"></p>
+        <p class="org" id="c-org"></p>
+      </div>
+      <div class="progress-card">
+        <div class="raised"><span id="raised">0</span> <small>ZEC</small></div>
+        <div class="goal">собрано из <span id="goal">—</span> ZEC</div>
+        <div class="bar"><div class="bar-fill" id="bar"></div></div>
+        <div class="stats">
+          <div><b id="donors">0</b><span>пожертвований</span></div>
+          <div><b id="spent">0</b><span>ZEC потрачено</span></div>
+          <div><b id="available">0</b><span>ZEC на счету</span></div>
+        </div>
+        <p class="pledge">🔒 Суммы видны всем. Имена и адреса доноров не видит никто, даже мы.</p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card donate">
+        <h2>Помочь</h2>
+        <p class="muted">Выбери сумму, при желании оставь слово поддержки, затем отсканируй QR в Zcash-кошельке (testnet).</p>
+        <div class="amounts" id="amounts"></div>
+        <label class="field">Своя сумма, ZEC
+          <input id="amount" inputmode="decimal" placeholder="0.05" autocomplete="off">
+        </label>
+        <label class="field">Сообщение (видно всем, но анонимно)
+          <input id="memo" maxlength="200" placeholder="Держитесь! 🐾" autocomplete="off">
+        </label>
+        <div class="qr-box">
+          <div id="qr" class="qr" aria-label="QR-код для оплаты"></div>
+          <div class="qr-side">
+            <div class="mini">Адрес сбора (shielded)</div>
+            <code id="address" class="addr"></code>
+            <button class="btn" id="copy-uri">Скопировать ссылку на оплату</button>
+            <button class="btn ghost" id="copy-addr">Скопировать адрес</button>
+            <button class="btn demo-only" id="simulate" hidden>Симулировать пожертвование</button>
+          </div>
+        </div>
+        <p class="hint">Ссылка в формате ZIP-321: сумма и сообщение подставятся в кошелёк автоматически. Сообщение уходит в зашифрованном memo транзакции.</p>
+      </div>
+
+      <div class="card feed">
+        <h2>Поступления <span class="live" id="live">LIVE</span></h2>
+        <ul class="list" id="donations"><li class="empty">Пока пусто — стань первым.</li></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Отчёт о расходах</h2>
+      <p class="muted">Каждый платёж из сбора попадает сюда автоматически вместе с назначением. Подделать или скрыть расход нельзя: отчёт строится прямо из блокчейна.</p>
+      <ul class="list" id="expenses"><li class="empty">Расходов пока нет.</li></ul>
+    </section>
+
+    <section class="card verify">
+      <h2>Не верь — проверь</h2>
+      <div class="verify-grid">
+        <div>
+          <p>Всё на этой странице посчитано из блокчейна Zcash по <b>публичному ключу просмотра</b> (Unified Full Viewing Key) этого сбора. Импортируй его в любой Zcash-кошелёк в режиме «только просмотр», и ты увидишь те же суммы и расходы без нашего сайта.</p>
+          <ul class="checks">
+            <li>✅ ключ показывает все поступления и все расходы сбора</li>
+            <li>✅ ключ <b>не позволяет</b> тратить деньги</li>
+            <li>✅ доноры остаются анонимными: в shielded-транзакциях нет адреса отправителя</li>
+          </ul>
+          <p class="mini" id="birthday"></p>
+        </div>
+        <div>
+          <div class="mini">Ключ просмотра (UFVK)</div>
+          <code id="ufvk" class="addr key">—</code>
+          <button class="btn ghost" id="copy-ufvk">Скопировать ключ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div><span>1</span><b>Жертвуешь</b><p>shielded-переводом ZEC с сообщением в зашифрованном memo</p></div>
+      <div><span>2</span><b>Сайт видит</b><p>сумму и сообщение по ключу просмотра, но не тебя</p></div>
+      <div><span>3</span><b>Все проверяют</b><p>сборы и расходы по тому же публичному ключу</p></div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>Ashyq · Zcash Build Weekend 2026 · сеть: <b id="net-name">testnet</b> · блок <span id="height">—</span></span>
+    <span id="sync-note"></span>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

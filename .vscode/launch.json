@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Ashyq: демо (без сети)", "type": "node", "request": "launch", "program": "${workspaceFolder}/src/server.js", "env": { "DEMO": "1" }, "console": "integratedTerminal" },
+    { "name": "Ashyq: testnet сайт", "type": "node", "request": "launch", "program": "${workspaceFolder}/src/server.js", "console": "integratedTerminal" },
+    { "name": "Ashyq: setup (создать кошельки)", "type": "node", "request": "launch", "program": "${workspaceFolder}/scripts/setup.js", "console": "integratedTerminal" },
+    { "name": "Ashyq: status (балансы)", "type": "node", "request": "launch", "program": "${workspaceFolder}/scripts/status.js", "console": "integratedTerminal" },
+    { "name": "Ashyq: donate 0.01", "type": "node", "request": "launch", "program": "${workspaceFolder}/scripts/donate.js", "args": ["0.01", "Привет из Астаны!"], "console": "integratedTerminal" },
+    { "name": "Ashyq: spend 0.005", "type": "node", "request": "launch", "program": "${workspaceFolder}/scripts/spend.js", "args": ["0.005", "Корм 15 кг, чек №0412"], "console": "integratedTerminal" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "checkJs": true, "allowJs": true, "noEmit": true, "strict": false,
+    "module": "nodenext", "moduleResolution": "nodenext", "target": "es2023",
+    "skipLibCheck": true, "types": ["node"]
+  },
+  "include": ["src/**/*.js", "scripts/**/*.js"]
+}

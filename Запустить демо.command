@@ -1,0 +1,7 @@
+#!/bin/bash
+cd "$(dirname "$0")"
+if ! command -v node >/dev/null 2>&1; then echo "Нужен Node.js 24 LTS: https://nodejs.org"; open https://nodejs.org; read -p "Enter для выхода"; exit 1; fi
+echo "Node $(node -v)"
+[ -d node_modules ] || npm install || { read -p "npm install упал. Enter для выхода"; exit 1; }
+( sleep 3; open http://localhost:3000 ) &
+npm run demo

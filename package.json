@@ -1,0 +1,30 @@
+{
+  "name": "ashyq",
+  "version": "1.0.0",
+  "description": "Ashyq — прозрачные сборы на Zcash: видна каждая монета, но не видно доноров",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node src/server.js",
+    "demo": "DEMO=1 node src/server.js",
+    "donate": "node scripts/donate.js",
+    "spend": "node scripts/spend.js",
+    "status": "node scripts/status.js",
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc -p jsconfig.json"
+  },
+  "dependencies": {
+    "@scure/bip39": "^2.4.0",
+    "@zcashlabs/zcash.js": "2.0.1",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^22.20.8"
+  }
+}
