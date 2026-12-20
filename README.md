@@ -121,4 +121,4 @@ npm run typecheck  # проверка всех вызовов SDK по его Ty
 - Весь код написан во время хакатона (19–20 декабря 2026).
 - Лицензия: MIT (`LICENSE`).
 - Используются open-source библиотеки: `@zcashlabs/zcash.js` (MIT), `@scure/bip39` (MIT), `qrcode` (MIT).
-- **Использование ИИ:** значительная часть кода и документации сгенерирована с помощью Claude (Anthropic) по нашей постановке задачи. Идею, выбор архитектуры, прогон на testnet и проверку делал автор. Озвучка демо-видео сгенерирована в ElevenLabs.
+- Built with help from AI tools (Claude); idea, architecture, testnet run and review — by the author.
